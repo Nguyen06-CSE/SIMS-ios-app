@@ -1,0 +1,102 @@
+# ==========================================
+# macOS / OS general
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.Spotlight-V100
+.Trashes
+rubydoc/
+.swiftpm/
+
+# ==========================================
+# .NET Core / C#
+# ==========================================
+# Build results
+[Dd]ebug/
+[Dd]ebugPS/
+[Rr]elease/
+[Rr]eleasePS/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+bld/
+[Bb]in/
+[Ob]j/
+[Log]s/
+[Tt]est[Rr]esults/
+
+# Visual Studio / VS Code
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+.history/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userpreviews
+*.dbmdl
+*.jfm
+
+# .NET Core User Secrets and AppSettings
+appsettings.Development.json
+appsettings.Local.json
+*.local.json
+secrets.json
+
+# ==========================================
+# iOS / Swift / Xcode
+# ==========================================
+# Xcode User Data
+build/
+DerivedData/
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+xcuserdata/
+*.xccheckout
+*.moved-aside
+*.pinadmin
+*.xcworkspace/xcuserdata/
+*.xcworkspace/xcshareddata/ObjectiveC.txt
+*.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings
+
+# Swift Package Manager
+.build/
+
+# CocoaPods (if used)
+# Pods/
+# HeaderMap/
+# .symlinks/
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+# ==========================================
+# Database / LocalDB / SQLite
+# ==========================================
+*.mdf
+*.ldf
+*.sqlite
+*.db
+*.localdb
