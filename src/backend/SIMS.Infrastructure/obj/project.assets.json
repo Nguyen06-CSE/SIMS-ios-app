@@ -1,0 +1,115 @@
+{
+  "version": 3,
+  "targets": {
+    "net8.0": {}
+  },
+  "libraries": {},
+  "projectFileDependencyGroups": {
+    "net8.0": [
+      "BCrypt.Net-Next >= 4.0.3",
+      "Microsoft.EntityFrameworkCore.SqlServer >= 8.0.2",
+      "Microsoft.EntityFrameworkCore.Tools >= 8.0.2",
+      "Microsoft.IdentityModel.Tokens >= 7.3.1",
+      "System.IdentityModel.Tokens.Jwt >= 7.3.1"
+    ]
+  },
+  "packageFolders": {
+    "/Users/caotiendattx/Developer/SMIS project/.nuget/packages": {}
+  },
+  "project": {
+    "version": "1.0.0",
+    "restore": {
+      "projectUniqueName": "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Infrastructure/SIMS.Infrastructure.csproj",
+      "projectName": "SIMS.Infrastructure",
+      "projectPath": "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Infrastructure/SIMS.Infrastructure.csproj",
+      "packagesPath": "/Users/caotiendattx/Developer/SMIS project/.nuget/packages",
+      "outputPath": "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Infrastructure/obj/",
+      "projectStyle": "PackageReference",
+      "configFilePaths": [
+        "/Users/caotiendattx/.nuget/NuGet/NuGet.Config"
+      ],
+      "originalTargetFrameworks": [
+        "net8.0"
+      ],
+      "sources": {
+        "https://api.nuget.org/v3/index.json": {}
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "projectReferences": {
+            "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Application/SIMS.Application.csproj": {
+              "projectPath": "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Application/SIMS.Application.csproj"
+            },
+            "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Domain/SIMS.Domain.csproj": {
+              "projectPath": "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Domain/SIMS.Domain.csproj"
+            }
+          }
+        }
+      },
+      "warningProperties": {
+        "warnAsError": [
+          "NU1605"
+        ]
+      },
+      "restoreAuditProperties": {
+        "enableAudit": "true",
+        "auditLevel": "low",
+        "auditMode": "direct"
+      },
+      "SdkAnalysisLevel": "9.0.300"
+    },
+    "frameworks": {
+      "net8.0": {
+        "targetAlias": "net8.0",
+        "dependencies": {
+          "BCrypt.Net-Next": {
+            "target": "Package",
+            "version": "[4.0.3, )"
+          },
+          "Microsoft.EntityFrameworkCore.SqlServer": {
+            "target": "Package",
+            "version": "[8.0.2, )"
+          },
+          "Microsoft.EntityFrameworkCore.Tools": {
+            "target": "Package",
+            "version": "[8.0.2, )"
+          },
+          "Microsoft.IdentityModel.Tokens": {
+            "target": "Package",
+            "version": "[7.3.1, )"
+          },
+          "System.IdentityModel.Tokens.Jwt": {
+            "target": "Package",
+            "version": "[7.3.1, )"
+          }
+        },
+        "imports": [
+          "net461",
+          "net462",
+          "net47",
+          "net471",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "assetTargetFallback": true,
+        "warn": true,
+        "frameworkReferences": {
+          "Microsoft.NETCore.App": {
+            "privateAssets": "all"
+          }
+        },
+        "runtimeIdentifierGraphPath": "/Users/caotiendattx/.dotnet/sdk/9.0.314/PortableRuntimeIdentifierGraph.json"
+      }
+    }
+  },
+  "logs": [
+    {
+      "code": "NU1301",
+      "level": "Error",
+      "message": "Unable to load the service index for source https://api.nuget.org/v3/index.json.\n  The type initializer for 'System.Net.CookieContainer' threw an exception.\n  GetDomainName: -1",
+      "libraryId": "Microsoft.EntityFrameworkCore.SqlServer"
+    }
+  ]
+}
