@@ -1,69 +1,54 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
-using SIMS.API.Models;
+using System.Threading.Tasks;
+using SIMS.Application.Services;
 using SIMS.Application.DTOs;
-using SIMS.Domain.Interfaces;
-using SIMS.Infrastructure.Services;
 
 namespace SIMS.API.Controllers
 {
     [ApiController]
-    [Route("api/v1/auth")]
+    [Route("api/v1/[controller]")]
     public class AuthController : ControllerBase
     {
-        private readonly IUnitOfWork _unitOfWork;
-        private readonly IPasswordHasher _passwordHasher;
-        private readonly IJwtProvider _jwtProvider;
-        private readonly IConfiguration _configuration;
+        private readonly IAuthService _authService;
 
-        public AuthController(IUnitOfWork unitOfWork, IPasswordHasher passwordHasher, IJwtProvider jwtProvider, IConfiguration configuration)
+        public AuthController(IAuthService authService)
         {
-            _unitOfWork = unitOfWork;
-            _passwordHasher = passwordHasher;
-            _jwtProvider = jwtProvider;
-            _configuration = configuration;
+            _authService = authService;
         }
 
         [HttpPost("login")]
-        [HttpPost("~/api/auth/login")]
-        public async Task<ActionResult<ApiResponse<LoginResponse>>> Login(LoginRequest? request)
+        public async Task<IActionResult> Login([FromBody] LoginRequest request)
         {
-            if (request == null)
+            if (request == null || string.IsNullOrWhiteSpace(request.Username) || string.IsNullOrWhiteSpace(request.Password))
             {
-                return BadRequest(ApiResponse<LoginResponse>.Fail("Login request body is required."));
+                return BadRequest(new
+                {
+                    success = false,
+                    data = (object?)null,
+                    errors = new { Code = "INVALID_REQUEST", Reason = "Tên đăng nhập và mật khẩu không được để trống." },
+                    message = "Lỗi dữ liệu đầu vào."
+                });
             }
 
-            if (string.IsNullOrWhiteSpace(request.Username) || string.IsNullOrWhiteSpace(request.Password))
+            var result = await _authService.LoginAsync(request);
+            if (result == null)
             {
-                return BadRequest(ApiResponse<LoginResponse>.Fail("Username and password are required."));
+                return Unauthorized(new
+                {
+                    success = false,
+                    data = (object?)null,
+                    errors = new { Code = "UNAUTHORIZED", Reason = "Tên đăng nhập hoặc mật khẩu không chính xác." },
+                    message = "Xác thực thất bại."
+                });
             }
 
-            var user = await _unitOfWork.Users.GetByUsernameAsync(request.Username);
-            if (user == null || !_passwordHasher.Verify(request.Password, user.PasswordHash))
+            return Ok(new
             {
-                return Unauthorized(ApiResponse<LoginResponse>.Fail("Invalid username or password."));
-            }
-
-            var response = new LoginResponse
-            {
-                Token = _jwtProvider.GenerateToken(user),
-                ExpiresIn = GetExpiresInSeconds(),
-                Role = user.Role,
-                StudentID = user.StudentID,
-                LecturerID = user.LecturerID,
-                Username = user.Username
-            };
-
-            return Ok(ApiResponse<LoginResponse>.Ok(response, "Login successful."));
-        }
-
-        private int GetExpiresInSeconds()
-        {
-            var expireMinutes = int.TryParse(_configuration["JwtSettings:ExpireMinutes"], out var minutes)
-                ? minutes
-                : 1440;
-
-            return expireMinutes * 60;
+                success = true,
+                data = result,
+                errors = (object?)null,
+                message = "Đăng nhập thành công."
+            });
         }
     }
 }

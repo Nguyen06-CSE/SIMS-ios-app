@@ -1,16 +1,82 @@
 {
-  "version": 3,
+  "version": 4,
   "targets": {
-    "net8.0": {}
+    "net8.0": {
+      "Microsoft.Extensions.DependencyInjection.Abstractions/8.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net6.0/_._": {}
+        }
+      },
+      "SIMS.Domain/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "compile": {
+          "bin/placeholder/SIMS.Domain.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/SIMS.Domain.dll": {}
+        }
+      }
+    }
   },
-  "libraries": {},
+  "libraries": {
+    "Microsoft.Extensions.DependencyInjection.Abstractions/8.0.0": {
+      "sha512": "cjWrLkJXK0rs4zofsK4bSdg+jhDLTaxrkXu4gS6Y7MAlCvRyNNgwY/lJi5RDlQOnSZweHqoyvgvbdvQsRIW+hg==",
+      "type": "package",
+      "path": "microsoft.extensions.dependencyinjection.abstractions/8.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "LICENSE.TXT",
+        "PACKAGE.md",
+        "THIRD-PARTY-NOTICES.TXT",
+        "buildTransitive/net461/Microsoft.Extensions.DependencyInjection.Abstractions.targets",
+        "buildTransitive/net462/_._",
+        "buildTransitive/net6.0/_._",
+        "buildTransitive/netcoreapp2.0/Microsoft.Extensions.DependencyInjection.Abstractions.targets",
+        "lib/net462/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        "lib/net462/Microsoft.Extensions.DependencyInjection.Abstractions.xml",
+        "lib/net6.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        "lib/net6.0/Microsoft.Extensions.DependencyInjection.Abstractions.xml",
+        "lib/net7.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        "lib/net7.0/Microsoft.Extensions.DependencyInjection.Abstractions.xml",
+        "lib/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        "lib/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.xml",
+        "lib/netstandard2.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        "lib/netstandard2.0/Microsoft.Extensions.DependencyInjection.Abstractions.xml",
+        "lib/netstandard2.1/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        "lib/netstandard2.1/Microsoft.Extensions.DependencyInjection.Abstractions.xml",
+        "microsoft.extensions.dependencyinjection.abstractions.8.0.0.nupkg.sha512",
+        "microsoft.extensions.dependencyinjection.abstractions.nuspec",
+        "useSharedDesignerContext.txt"
+      ]
+    },
+    "SIMS.Domain/1.0.0": {
+      "type": "project",
+      "path": "../SIMS.Domain/SIMS.Domain.csproj",
+      "msbuildProject": "../SIMS.Domain/SIMS.Domain.csproj"
+    }
+  },
   "projectFileDependencyGroups": {
     "net8.0": [
-      "Microsoft.Extensions.DependencyInjection.Abstractions >= 8.0.0"
+      "Microsoft.Extensions.DependencyInjection.Abstractions >= 8.0.0",
+      "SIMS.Domain >= 1.0.0"
     ]
   },
   "packageFolders": {
-    "/Users/caotiendattx/Developer/SMIS project/.nuget/packages": {}
+    "/Users/caotiendattx/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
@@ -18,7 +84,7 @@
       "projectUniqueName": "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Application/SIMS.Application.csproj",
       "projectName": "SIMS.Application",
       "projectPath": "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Application/SIMS.Application.csproj",
-      "packagesPath": "/Users/caotiendattx/Developer/SMIS project/.nuget/packages",
+      "packagesPath": "/Users/caotiendattx/.nuget/packages/",
       "outputPath": "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Application/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
@@ -32,6 +98,7 @@
       },
       "frameworks": {
         "net8.0": {
+          "framework": "net8.0",
           "targetAlias": "net8.0",
           "projectReferences": {
             "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Domain/SIMS.Domain.csproj": {
@@ -50,10 +117,11 @@
         "auditLevel": "low",
         "auditMode": "direct"
       },
-      "SdkAnalysisLevel": "9.0.300"
+      "SdkAnalysisLevel": "10.0.300"
     },
     "frameworks": {
       "net8.0": {
+        "framework": "net8.0",
         "targetAlias": "net8.0",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": {
@@ -77,16 +145,8 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/Users/caotiendattx/.dotnet/sdk/9.0.314/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.300/PortableRuntimeIdentifierGraph.json"
       }
     }
-  },
-  "logs": [
-    {
-      "code": "NU1301",
-      "level": "Error",
-      "message": "Unable to load the service index for source https://api.nuget.org/v3/index.json.\n  The type initializer for 'System.Net.CookieContainer' threw an exception.\n  GetDomainName: -1",
-      "libraryId": "Microsoft.Extensions.DependencyInjection.Abstractions"
-    }
-  ]
+  }
 }

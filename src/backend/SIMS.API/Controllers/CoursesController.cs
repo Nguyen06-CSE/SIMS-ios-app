@@ -1,133 +1,81 @@
-using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using SIMS.API.Models;
-using SIMS.Application.DTOs;
-using SIMS.Domain.Entities;
-using SIMS.Domain.Interfaces;
+using System.Threading.Tasks;
+using SIMS.Application.Services;
 
 namespace SIMS.API.Controllers
 {
     [ApiController]
-    [Route("api/v1")]
+    [Route("api/v1/[controller]")]
+    [Authorize]
     public class CoursesController : ControllerBase
     {
-        private readonly IUnitOfWork _unitOfWork;
+        private readonly ICourseService _courseService;
 
-        public CoursesController(IUnitOfWork unitOfWork)
+        public CoursesController(ICourseService courseService)
         {
-            _unitOfWork = unitOfWork;
+            _courseService = courseService;
         }
 
-        [HttpGet("courses")]
-        [HttpGet("~/api/courses")]
-        [Authorize]
-        public async Task<ActionResult<ApiResponse<IEnumerable<CourseResponse>>>> GetCourses([FromQuery] int? departmentId)
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
         {
-            var courses = departmentId.HasValue
-                ? await _unitOfWork.Courses.GetCoursesByDepartmentAsync(departmentId.Value)
-                : await _unitOfWork.Courses.GetAllAsync();
-
-            return Ok(ApiResponse<IEnumerable<CourseResponse>>.Ok(courses.Select(ToCourseResponse)));
-        }
-
-        [HttpGet("courses/{id:int}")]
-        [HttpGet("~/api/courses/{id:int}")]
-        [Authorize]
-        public async Task<ActionResult<ApiResponse<CourseResponse>>> GetCourse(int id)
-        {
-            var course = await _unitOfWork.Courses.GetByIdAsync(id);
-            if (course == null)
+            var courses = await _courseService.GetAllCoursesAsync();
+            return Ok(new
             {
-                return NotFound(ApiResponse<CourseResponse>.Fail("Course not found."));
-            }
-
-            return Ok(ApiResponse<CourseResponse>.Ok(ToCourseResponse(course)));
-        }
-
-        [HttpGet("semesters")]
-        [HttpGet("~/api/semesters")]
-        [Authorize]
-        public async Task<ActionResult<ApiResponse<IEnumerable<Semester>>>> GetSemesters()
-        {
-            var semesters = await _unitOfWork.Semesters.GetAllAsync();
-            return Ok(ApiResponse<IEnumerable<Semester>>.Ok(semesters.OrderBy(s => s.StartDate)));
+                success = true,
+                data = courses,
+                errors = (object?)null,
+                message = "Lấy danh mục môn học thành công."
+            });
         }
 
         [HttpGet("sections")]
-        [HttpGet("~/api/sections")]
-        [Authorize]
-        public async Task<ActionResult<ApiResponse<IEnumerable<SectionResponse>>>> GetSections([FromQuery] int semesterId)
+        public async Task<IActionResult> GetSections([FromQuery] int semesterId)
         {
             if (semesterId <= 0)
             {
-                return BadRequest(ApiResponse<IEnumerable<SectionResponse>>.Fail("semesterId is required."));
+                return BadRequest(new
+                {
+                    success = false,
+                    data = (object?)null,
+                    errors = new { Code = "BAD_REQUEST", Reason = "SemesterID không hợp lệ." },
+                    message = "Lỗi truy vấn."
+                });
             }
 
-            var sections = await _unitOfWork.CourseSections.GetSectionsBySemesterAsync(semesterId);
-            return Ok(ApiResponse<IEnumerable<SectionResponse>>.Ok(sections.Select(ToSectionResponse)));
+            var sections = await _courseService.GetSectionsBySemesterAsync(semesterId);
+            return Ok(new
+            {
+                success = true,
+                data = sections,
+                errors = (object?)null,
+                message = "Lấy danh sách lớp học phần thành công."
+            });
         }
 
-        [HttpGet("lecturer/sections")]
-        [HttpGet("~/api/lecturer/sections")]
-        [Authorize(Roles = "Lecturer,Admin")]
-        public async Task<ActionResult<ApiResponse<IEnumerable<SectionResponse>>>> GetLecturerSections([FromQuery] int semesterId)
+        [HttpGet("sections/lecturer/{lecturerId}")]
+        public async Task<IActionResult> GetSectionsByLecturer(int lecturerId, [FromQuery] int semesterId)
         {
-            if (semesterId <= 0)
+            if (lecturerId <= 0 || semesterId <= 0)
             {
-                return BadRequest(ApiResponse<IEnumerable<SectionResponse>>.Fail("semesterId is required."));
+                return BadRequest(new
+                {
+                    success = false,
+                    data = (object?)null,
+                    errors = new { Code = "BAD_REQUEST", Reason = "LecturerID hoặc SemesterID không hợp lệ." },
+                    message = "Lỗi truy vấn."
+                });
             }
 
-            var lecturerId = GetLecturerIdFromClaims();
-            if (!lecturerId.HasValue && !User.IsInRole("Admin"))
+            var sections = await _courseService.GetSectionsByLecturerAsync(lecturerId, semesterId);
+            return Ok(new
             {
-                return BadRequest(ApiResponse<IEnumerable<SectionResponse>>.Fail("Current account is not linked to a lecturer profile."));
-            }
-
-            var sections = User.IsInRole("Admin")
-                ? await _unitOfWork.CourseSections.GetSectionsBySemesterAsync(semesterId)
-                : await _unitOfWork.CourseSections.GetSectionsByLecturerAsync(lecturerId!.Value, semesterId);
-
-            return Ok(ApiResponse<IEnumerable<SectionResponse>>.Ok(sections.Select(ToSectionResponse)));
-        }
-
-        private int? GetLecturerIdFromClaims()
-        {
-            var value = User.FindFirstValue("LecturerID");
-            return int.TryParse(value, out var lecturerId) ? lecturerId : null;
-        }
-
-        private static CourseResponse ToCourseResponse(Course course)
-        {
-            return new CourseResponse
-            {
-                CourseID = course.CourseID,
-                CourseCode = course.CourseCode,
-                CourseName = course.CourseName,
-                Credits = course.Credits,
-                DepartmentID = course.DepartmentID,
-                DepartmentName = course.Department?.DepartmentName ?? string.Empty
-            };
-        }
-
-        private static SectionResponse ToSectionResponse(CourseSection section)
-        {
-            return new SectionResponse
-            {
-                SectionID = section.SectionID,
-                SectionCode = section.SectionCode,
-                CourseID = section.CourseID,
-                CourseCode = section.Course?.CourseCode ?? string.Empty,
-                CourseName = section.Course?.CourseName ?? string.Empty,
-                Credits = section.Course?.Credits ?? 0,
-                SemesterID = section.SemesterID,
-                SemesterName = section.Semester?.SemesterName ?? string.Empty,
-                LecturerID = section.LecturerID,
-                LecturerName = section.Lecturer == null ? string.Empty : $"{section.Lecturer.LastName} {section.Lecturer.FirstName}",
-                Room = section.Room,
-                MaxStudents = section.MaxStudents,
-                EnrolledCount = section.Enrollments.Count
-            };
+                success = true,
+                data = sections,
+                errors = (object?)null,
+                message = "Lấy danh sách lớp giảng dạy thành công."
+            });
         }
     }
 }

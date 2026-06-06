@@ -6,14 +6,10 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using SIMS.Domain.Entities;
+using SIMS.Application.Interfaces;
 
 namespace SIMS.Infrastructure.Services
 {
-    public interface IJwtProvider
-    {
-        string GenerateToken(User user);
-    }
-
     public class JwtProvider : IJwtProvider
     {
         private readonly IConfiguration _configuration;

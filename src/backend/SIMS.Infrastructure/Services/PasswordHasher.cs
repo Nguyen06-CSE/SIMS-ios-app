@@ -1,11 +1,7 @@
+using SIMS.Application.Interfaces;
+
 namespace SIMS.Infrastructure.Services
 {
-    public interface IPasswordHasher
-    {
-        string Hash(string password);
-        bool Verify(string password, string hashedPassword);
-    }
-
     public class PasswordHasher : IPasswordHasher
     {
         public string Hash(string password)

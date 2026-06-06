@@ -10,7 +10,7 @@
         "projectUniqueName": "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.API/SIMS.API.csproj",
         "projectName": "SIMS.API",
         "projectPath": "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.API/SIMS.API.csproj",
-        "packagesPath": "/Users/caotiendattx/Developer/SMIS project/.nuget/packages",
+        "packagesPath": "/Users/caotiendattx/.nuget/packages/",
         "outputPath": "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.API/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
@@ -24,6 +24,7 @@
         },
         "frameworks": {
           "net8.0": {
+            "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
               "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Application/SIMS.Application.csproj": {
@@ -45,10 +46,11 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "10.0.300"
       },
       "frameworks": {
         "net8.0": {
+          "framework": "net8.0",
           "targetAlias": "net8.0",
           "dependencies": {
             "Microsoft.AspNetCore.Authentication.JwtBearer": {
@@ -83,7 +85,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/Users/caotiendattx/.dotnet/sdk/9.0.314/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.300/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
@@ -93,7 +95,7 @@
         "projectUniqueName": "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Application/SIMS.Application.csproj",
         "projectName": "SIMS.Application",
         "projectPath": "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Application/SIMS.Application.csproj",
-        "packagesPath": "/Users/caotiendattx/Developer/SMIS project/.nuget/packages",
+        "packagesPath": "/Users/caotiendattx/.nuget/packages/",
         "outputPath": "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Application/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
@@ -107,6 +109,7 @@
         },
         "frameworks": {
           "net8.0": {
+            "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
               "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Domain/SIMS.Domain.csproj": {
@@ -125,10 +128,11 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "10.0.300"
       },
       "frameworks": {
         "net8.0": {
+          "framework": "net8.0",
           "targetAlias": "net8.0",
           "dependencies": {
             "Microsoft.Extensions.DependencyInjection.Abstractions": {
@@ -152,7 +156,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/Users/caotiendattx/.dotnet/sdk/9.0.314/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.300/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
@@ -162,7 +166,7 @@
         "projectUniqueName": "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Domain/SIMS.Domain.csproj",
         "projectName": "SIMS.Domain",
         "projectPath": "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Domain/SIMS.Domain.csproj",
-        "packagesPath": "/Users/caotiendattx/Developer/SMIS project/.nuget/packages",
+        "packagesPath": "/Users/caotiendattx/.nuget/packages/",
         "outputPath": "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Domain/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
@@ -176,6 +180,7 @@
         },
         "frameworks": {
           "net8.0": {
+            "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {}
           }
@@ -190,10 +195,11 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "10.0.300"
       },
       "frameworks": {
         "net8.0": {
+          "framework": "net8.0",
           "targetAlias": "net8.0",
           "imports": [
             "net461",
@@ -211,7 +217,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/Users/caotiendattx/.dotnet/sdk/9.0.314/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.300/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
@@ -221,7 +227,7 @@
         "projectUniqueName": "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Infrastructure/SIMS.Infrastructure.csproj",
         "projectName": "SIMS.Infrastructure",
         "projectPath": "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Infrastructure/SIMS.Infrastructure.csproj",
-        "packagesPath": "/Users/caotiendattx/Developer/SMIS project/.nuget/packages",
+        "packagesPath": "/Users/caotiendattx/.nuget/packages/",
         "outputPath": "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Infrastructure/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
@@ -235,6 +241,7 @@
         },
         "frameworks": {
           "net8.0": {
+            "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
               "/Users/caotiendattx/Developer/SMIS project/src/backend/SIMS.Application/SIMS.Application.csproj": {
@@ -256,10 +263,11 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "10.0.300"
       },
       "frameworks": {
         "net8.0": {
+          "framework": "net8.0",
           "targetAlias": "net8.0",
           "dependencies": {
             "BCrypt.Net-Next": {
@@ -299,7 +307,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/Users/caotiendattx/.dotnet/sdk/9.0.314/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.300/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
