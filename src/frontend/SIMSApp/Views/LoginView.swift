@@ -127,9 +127,7 @@ struct LoginView: View {
                 .background(
                     RoundedRectangle(cornerRadius: 24)
                         .fill(Color.white.opacity(0.05))
-                        .background(
-                            VisualEffectBlur(material: .systemUltraThinMaterialDark, blendingMode: .withinWindow)
-                        )
+                        .background(.ultraThinMaterial)
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 24)
@@ -178,20 +176,5 @@ extension Color {
             blue:  Double(b) / 255,
             opacity: Double(a) / 255
         )
-    }
-}
-
-// UIKit Visual Effect Blur Wrapper for Glassmorphism
-struct VisualEffectBlur: UIViewRepresentable {
-    var material: UIBlurEffect.Material
-    var blendingMode: UIVisualEffectView.BlendingMode
-    
-    func makeUIView(context: Context) -> UIVisualEffectView {
-        let view = UIVisualEffectView(effect: UIBlurEffect(style: material))
-        return view
-    }
-    
-    func updateUIView(_ uiView: UIVisualEffectView, context: Context) {
-        uiView.effect = UIBlurEffect(style: material)
     }
 }

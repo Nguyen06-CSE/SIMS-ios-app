@@ -49,7 +49,7 @@ class NetworkService {
     static let shared = NetworkService()
     
     // IP của máy Mac chạy API (sử dụng localhost khi chạy Simulator)
-    private let baseURL = "http://localhost:5000/api/v1"
+    private let baseURL = "http://192.168.101.16:5042/api/v1"
     
     private init() {}
     
