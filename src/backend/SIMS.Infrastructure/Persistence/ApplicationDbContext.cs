@@ -258,7 +258,7 @@ namespace SIMS.Infrastructure.Persistence
 
             // 9. Seed Users
             // BCrypt Hashed representation of "Password123"
-            string pHash = "$2y$12$4YkM9z1H7sW7L.x89tq94u7oN67fKj.R8k61W2W9K4s5Vn7kE8l9a";
+            string pHash = "$2a$12$Oyi/YfWxyIkaU2NJjoU1MeC8C759x7X5Ppp8kokn790w/.gncjm6m";
             modelBuilder.Entity<User>().HasData(
                 new User { UserID = 1, Username = "admin", PasswordHash = pHash, Role = "Admin" },
                 new User { UserID = 2, Username = "gv_nguyenana", PasswordHash = pHash, Role = "Lecturer", LecturerID = 1 },
